@@ -1,0 +1,9 @@
+# ==============================================================================
+# Archivo: /etc/default/isc-dhcp-server
+# Define la interfaz de red en la que escuchará el servicio DHCP IPv4.
+# NOTA: Verifica el nombre real de tu interfaz Host-Only con el comando `ip a`
+#       (en VMware suele ser ens37 o ens38; la primera ens33 es NAT).
+# ==============================================================================
+
+INTERFACESv4="ens37"
+INTERFACESv6=""

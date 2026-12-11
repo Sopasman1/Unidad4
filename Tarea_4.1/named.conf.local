@@ -1,0 +1,19 @@
+// =============================================================================
+// Archivo: /etc/bind/named.conf.local
+// Declaración de la zona directa (empresa.local) y la zona inversa
+// (50.168.192.in-addr.arpa) administradas de forma autoritativa por BIND9.
+// =============================================================================
+
+// Zona directa: traduce nombres de host a direcciones IPv4
+zone "empresa.local" {
+    type master;
+    file "/etc/bind/zones/db.empresa.local";
+    allow-update { none; };
+};
+
+// Zona inversa: traduce direcciones IPv4 (192.168.50.x) a nombres de host
+zone "50.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.rev";
+    allow-update { none; };
+};

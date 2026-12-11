@@ -1,0 +1,36 @@
+; ==============================================================================
+; Archivo: /etc/bind/zones/db.empresa.local (Actualizado para Tarea 4.3)
+; Zona DNS Directa con registros MX, A del mail server y registros TXT (SPF)
+; ==============================================================================
+$TTL    86400
+@       IN      SOA     ns1.empresa.local. admin.empresa.local. (
+                        2026121001      ; Serial incrementado (AAAAMMDDNN)
+                        3600            ; Refresh (1 hora)
+                        1800            ; Retry (30 minutos)
+                        604800          ; Expire (1 semana)
+                        86400 )         ; Negative Cache TTL (1 día)
+
+; --- Registro de Servidor de Nombres (NS) ---
+@       IN      NS      ns1.empresa.local.
+
+; --- Registro de Intercambio de Correo (MX) ---
+@       IN      MX 10   mail.empresa.local.
+
+; --- Registros SPF básicos (TXT) para prevenir suplantación (spoofing) ---
+@       IN      TXT     "v=spf1 mx a ip4:192.168.50.10 -all"
+mail    IN      TXT     "v=spf1 a -all"
+
+; --- Registros de Dirección IPv4 (A) ---
+@               IN      A       192.168.50.10
+ns1             IN      A       192.168.50.10
+srv-ubuntu      IN      A       192.168.50.10
+mail            IN      A       192.168.50.10
+pc-admin        IN      A       192.168.50.50
+impresora-ti    IN      A       192.168.50.51
+
+; --- Registros de Alias (CNAME) ---
+www             IN      CNAME   srv-ubuntu.empresa.local.
+intranet        IN      CNAME   srv-ubuntu.empresa.local.
+ftp             IN      CNAME   srv-ubuntu.empresa.local.
+smtp            IN      CNAME   mail.empresa.local.
+imap            IN      CNAME   mail.empresa.local.

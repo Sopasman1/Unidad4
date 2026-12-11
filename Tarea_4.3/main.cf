@@ -1,0 +1,69 @@
+# ==============================================================================
+# Archivo: /etc/postfix/main.cf
+# Servicio: Postfix MTA (Ubuntu Server 24.04 LTS)
+# Dominio Corporativo: empresa.local | Mail Server: mail.empresa.local
+# Soporte: SMTP (25), Submission STARTTLS (587), SMTPS (465), SASL con Dovecot
+# ==============================================================================
+
+compatibility_level = 3.6
+
+# ------------------------------------------------------------------------------
+# Identidad y Dominio del Servidor de Correo
+# ------------------------------------------------------------------------------
+myhostname = mail.empresa.local
+mydomain = empresa.local
+myorigin = $mydomain
+mydestination = $myhostname, empresa.local, localhost.empresa.local, localhost
+relayhost =
+alias_maps = hash:/etc/aliases
+alias_database = hash:/etc/aliases
+
+# ------------------------------------------------------------------------------
+# Red y Formato de Buzones (Maildir compatible con Dovecot)
+# ------------------------------------------------------------------------------
+inet_interfaces = all
+inet_protocols = ipv4
+mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128 192.168.50.0/24
+home_mailbox = Maildir/
+mailbox_size_limit = 0
+recipient_delimiter = +
+
+# ------------------------------------------------------------------------------
+# Cifrado TLS (Entrante smtpd y Saliente smtp)
+# ------------------------------------------------------------------------------
+smtpd_tls_cert_file = /etc/ssl/certs/empresa.local.crt
+smtpd_tls_key_file = /etc/ssl/private/empresa.local.key
+smtpd_tls_security_level = may
+smtpd_tls_auth_only = yes
+smtpd_tls_protocols = !SSLv2, !SSLv3, !TLSv1, !TLSv1.1
+smtpd_tls_mandatory_protocols = !SSLv2, !SSLv3, !TLSv1, !TLSv1.1
+smtpd_tls_ciphers = high
+smtpd_tls_loglevel = 1
+smtpd_tls_received_header = yes
+smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache
+
+smtp_tls_CApath = /etc/ssl/certs
+smtp_tls_security_level = may
+smtp_tls_protocols = !SSLv2, !SSLv3, !TLSv1, !TLSv1.1
+smtp_tls_session_cache_database = btree:${data_directory}/smtp_scache
+
+# ------------------------------------------------------------------------------
+# Autenticación SASL delegada a Dovecot (socket /var/spool/postfix/private/auth)
+# ------------------------------------------------------------------------------
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_security_options = noanonymous
+smtpd_sasl_tls_security_options = noanonymous
+broken_sasl_auth_clients = yes
+
+# ------------------------------------------------------------------------------
+# Restricciones Anti-Relay y Seguridad SMTP
+# ------------------------------------------------------------------------------
+smtpd_helo_required = yes
+smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, defer_unauth_destination
+smtpd_recipient_restrictions = permit_sasl_authenticated, permit_mynetworks, reject_unauth_destination
+smtpd_banner = $myhostname ESMTP Servidor Corporativo (empresa.local)
+biff = no
+append_dot_mydomain = no
+readme_directory = no

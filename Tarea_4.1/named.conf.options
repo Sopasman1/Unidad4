@@ -1,0 +1,37 @@
+// =============================================================================
+// Archivo: /etc/bind/named.conf.options
+// Opciones globales del servidor DNS BIND9: control de acceso, recursión
+// y reenviadores (forwarders) hacia DNS públicos.
+// =============================================================================
+
+// Lista de control de acceso (ACL) para la red corporativa
+acl "red-corporativa" {
+    127.0.0.0/8;
+    192.168.50.0/24;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    // Permitir consultas y resolución recursiva solo a clientes autorizados
+    recursion yes;
+    allow-query { red-corporativa; };
+    allow-recursion { red-corporativa; };
+
+    // Escuchar en localhost y en la IP estática del servidor (Host-Only)
+    listen-on port 53 { 127.0.0.1; 192.168.50.10; };
+    listen-on-v6 { none; };
+
+    // Reenviadores (Forwarders) para resolver dominios externos de Internet
+    forwarders {
+        8.8.8.8;
+        1.1.1.1;
+    };
+    forward first;
+
+    // Validación DNSSEC automática
+    dnssec-validation auto;
+
+    // Desactivar transferencias de zona no autorizadas (seguridad básica)
+    allow-transfer { none; };
+};

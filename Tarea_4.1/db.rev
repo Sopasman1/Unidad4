@@ -1,0 +1,19 @@
+; ==============================================================================
+; Archivo: /etc/bind/zones/db.rev
+; Zona DNS Inversa para la subred 192.168.50.0/24 (50.168.192.in-addr.arpa)
+; ==============================================================================
+$TTL    86400
+@       IN      SOA     ns1.empresa.local. admin.empresa.local. (
+                        2026120701      ; Serial (AAAAMMDDNN)
+                        3600            ; Refresh (1 hora)
+                        1800            ; Retry (30 minutos)
+                        604800          ; Expire (1 semana)
+                        86400 )         ; Negative Cache TTL (1 día)
+
+; --- Registro de Servidor de Nombres (NS) ---
+@       IN      NS      ns1.empresa.local.
+
+; --- Registros de Puntero Inverso (PTR) ---
+10      IN      PTR     srv-ubuntu.empresa.local.
+50      IN      PTR     pc-admin.empresa.local.
+51      IN      PTR     impresora-ti.empresa.local.

@@ -1,0 +1,25 @@
+# ==============================================================================
+# Archivo: /etc/netplan/01-netcfg.yaml
+# Configuración de red para Ubuntu Server 24.04 en VMware (2 interfaces):
+#   - ens33 (NAT): Acceso a Internet para apt y reenvío DNS (forwarders).
+#   - ens37 (Host-Only VMnet1): Red corporativa interna 192.168.50.0/24 con IP fija.
+# NOTA: Reemplaza ens33 y ens37 si `ip a` muestra nombres distintos.
+# ==============================================================================
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp4-overrides:
+        use-dns: false
+    ens37:
+      dhcp4: false
+      addresses:
+        - 192.168.50.10/24
+      nameservers:
+        search:
+          - empresa.local
+        addresses:
+          - 127.0.0.1
+          - 192.168.50.10
